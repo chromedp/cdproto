@@ -1,8 +1,17 @@
-# About cdproto
+<div align="center">
+  <img src="https://raw.githubusercontent.com/chromedp/logo/main/chromedp.svg" alt="chromedp logo" height="120">
+</div>
 
-<p align="center">
-  <img src="https://raw.githubusercontent.com/chromedp/logo/main/chromedp.svg" alt="chromedp logo" width="160">
-</p>
+<div align="center">
+  <a href="https://pkg.go.dev/github.com/chromedp/cdproto" title="Documentation">Documentation</a> |
+  <a href="#install" title="Install">Install</a> |
+  <a href="#using-the-api" title="Using the API">Using the API</a> |
+  <a href="#versions" title="Versions">Versions</a> |
+  <a href="https://github.com/chromedp/cdproto/tags" title="Tags">Tags</a> |
+  <a href="#contributing" title="Contributing">Contributing</a>
+</div>
+
+<br/>
 
 Package `cdproto` contains the generated commands, types, and events for the
 [Chrome DevTools Protocol domains][devtools-protocol].
