@@ -864,6 +864,7 @@ const (
 	CommandSystemInfoGetFeatureState                                 = systeminfo.CommandGetFeatureState
 	CommandSystemInfoGetProcessInfo                                  = systeminfo.CommandGetProcessInfo
 	CommandTargetActivateTarget                                      = target.CommandActivateTarget
+	CommandTargetLoadTarget                                          = target.CommandLoadTarget
 	CommandTargetAttachToTarget                                      = target.CommandAttachToTarget
 	CommandTargetAttachToBrowserTarget                               = target.CommandAttachToBrowserTarget
 	CommandTargetCloseTarget                                         = target.CommandCloseTarget
@@ -891,7 +892,9 @@ const (
 	CommandTetheringBind                                             = tethering.CommandBind
 	CommandTetheringUnbind                                           = tethering.CommandUnbind
 	EventTetheringAccepted                                           = "Tethering.accepted"
+	CommandTracingClone                                              = tracing.CommandClone
 	CommandTracingEnd                                                = tracing.CommandEnd
+	CommandTracingFlush                                              = tracing.CommandFlush
 	CommandTracingGetCategories                                      = tracing.CommandGetCategories
 	CommandTracingGetTrackEventDescriptor                            = tracing.CommandGetTrackEventDescriptor
 	CommandTracingRecordClockSyncMarker                              = tracing.CommandRecordClockSyncMarker
@@ -2523,6 +2526,8 @@ func UnmarshalMessage(msg *Message, opts ...jsonv2.Options) (any, error) {
 		v = new(systeminfo.GetProcessInfoResult)
 	case CommandTargetActivateTarget:
 		return emptyVal, nil
+	case CommandTargetLoadTarget:
+		return emptyVal, nil
 	case CommandTargetAttachToTarget:
 		v = new(target.AttachToTargetResult)
 	case CommandTargetAttachToBrowserTarget:
@@ -2577,8 +2582,12 @@ func UnmarshalMessage(msg *Message, opts ...jsonv2.Options) (any, error) {
 		return emptyVal, nil
 	case EventTetheringAccepted:
 		v = new(tethering.EventAccepted)
+	case CommandTracingClone:
+		v = new(tracing.CloneResult)
 	case CommandTracingEnd:
 		return emptyVal, nil
+	case CommandTracingFlush:
+		v = new(tracing.FlushResult)
 	case CommandTracingGetCategories:
 		v = new(tracing.GetCategoriesResult)
 	case CommandTracingGetTrackEventDescriptor:
