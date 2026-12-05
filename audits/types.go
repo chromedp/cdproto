@@ -1122,6 +1122,36 @@ type ViewportFitCoverMissingSafeAreaInsetTopIssueDetails struct {
 	FrameID cdp.FrameID `json:"frameId"` // The frame that triggered the issue.
 }
 
+// WebMCPToolRejectionReason represents the reason a set of WebMCP script
+// tools was rejected.
+//
+// See: https://chromedevtools.github.io/devtools-protocol/tot/Audits#type-WebMCPToolRejectionReason
+type WebMCPToolRejectionReason string
+
+// String returns the WebMCPToolRejectionReason as string value.
+func (t WebMCPToolRejectionReason) String() string {
+	return string(t)
+}
+
+// WebMCPToolRejectionReason values.
+const (
+	WebMCPToolRejectionReasonUnspecified WebMCPToolRejectionReason = "Unspecified"
+	WebMCPToolRejectionReasonSecurity    WebMCPToolRejectionReason = "Security"
+	WebMCPToolRejectionReasonThrottling  WebMCPToolRejectionReason = "Throttling"
+	WebMCPToolRejectionReasonQuality     WebMCPToolRejectionReason = "Quality"
+	WebMCPToolRejectionReasonScanPending WebMCPToolRejectionReason = "ScanPending"
+)
+
+// WebMCPToolRejectionIssueDetails details for issues about WebMCP script
+// tools that were rejected and not exposed to an agent.
+//
+// See: https://chromedevtools.github.io/devtools-protocol/tot/Audits#type-WebMCPToolRejectionIssueDetails
+type WebMCPToolRejectionIssueDetails struct {
+	Reason    WebMCPToolRejectionReason `json:"reason"`    // Reason why the tool set was rejected.
+	ToolNames []string                  `json:"toolNames"` // Names of the rejected tools.
+	FrameID   cdp.FrameID               `json:"frameId"`   // The frame that declared the rejected tools.
+}
+
 // InspectorIssueCode a unique identifier for the type of issue. Each type
 // may use one of the optional fields in InspectorIssueDetails to convey more
 // specific information about the kind of issue.
@@ -1168,6 +1198,7 @@ const (
 	InspectorIssueCodeLazyLoadImageIssue                           InspectorIssueCode = "LazyLoadImageIssue"
 	InspectorIssueCodeWebInstallIssue                              InspectorIssueCode = "WebInstallIssue"
 	InspectorIssueCodeViewportFitCoverMissingSafeAreaInsetTopIssue InspectorIssueCode = "ViewportFitCoverMissingSafeAreaInsetTopIssue"
+	InspectorIssueCodeWebMCPToolRejectionIssue                     InspectorIssueCode = "WebMCPToolRejectionIssue"
 )
 
 // InspectorIssueDetails this struct holds a list of optional fields with
@@ -1207,6 +1238,7 @@ type InspectorIssueDetails struct {
 	LazyLoadImageIssueDetails                           *LazyLoadImageIssueDetails                           `json:"lazyLoadImageIssueDetails,omitempty,omitzero"`
 	WebInstallIssueDetails                              *WebInstallIssueDetails                              `json:"webInstallIssueDetails,omitempty,omitzero"`
 	ViewportFitCoverMissingSafeAreaInsetTopIssueDetails *ViewportFitCoverMissingSafeAreaInsetTopIssueDetails `json:"viewportFitCoverMissingSafeAreaInsetTopIssueDetails,omitempty,omitzero"`
+	WebMCPToolRejectionIssueDetails                     *WebMCPToolRejectionIssueDetails                     `json:"webMCPToolRejectionIssueDetails,omitempty,omitzero"`
 }
 
 // IssueID a unique id for a DevTools inspector issue. Allows other entities

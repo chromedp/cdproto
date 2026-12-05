@@ -11,6 +11,16 @@ as `jsonv2.Value` and `jsonv2.Unmarshal`. They are aliases of the standard types
 1.27 or `GOEXPERIMENT=jsonv2`. Otherwise they come from the module
 `github.com/go-json-experiment/json`.
 
+## v0.161.2 - 2026-12-05
+
+- Chromium: 161.0.8202.1 (was 161.0.8200.0)
+- V8: 16.1.68 (was 16.1.36)
+- API changes since v0.161.1: 0 incompatible, 9 compatible
+
+By package, as removed, changed and added names:
+
+  audits                      0 removed    0 changed    9 added
+
 ## v0.161.1 - 2026-12-04
 
 - Chromium: 161.0.8200.0 (was 161.0.8197.1)
