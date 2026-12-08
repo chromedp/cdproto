@@ -24,7 +24,7 @@ type sample struct {
 	Flag   bool           `json:"flag"`
 	Tags   []string       `json:"tags,omitempty,omitzero"`
 	Inner  *sample        `json:"inner,omitempty,omitzero"`
-	Raw    jsonv2.Value   `json:"raw,omitempty,omitzero"`
+	Raw    jsonv2.Value   `json:"raw,omitzero"`
 	Data   []byte         `json:"data,omitempty,omitzero"`
 	Ratio  *float64       `json:"ratio,omitempty,omitzero"`
 	NoTags []string       `json:"noTags"`
@@ -42,6 +42,10 @@ func TestMarshal(t *testing.T) {
 		{"omitted", sample{Name: "a", Count: 2, Tags: []string{"x"}}, `{"name":"a","count":2,"flag":false,"tags":["x"],"noTags":[],"extra":{}}`},
 		{"nested", sample{Inner: &sample{Name: "b"}}, `{"name":"","flag":false,"inner":{"name":"b","flag":false,"noTags":[],"extra":{}},"noTags":[],"extra":{}}`},
 		{"raw", sample{Raw: jsonv2.Value(` {"k": [1, 2]} `)}, `{"name":"","flag":false,"raw":{"k":[1,2]},"noTags":[],"extra":{}}`},
+		{"raw empty string", sample{Raw: jsonv2.Value(`""`)}, `{"name":"","flag":false,"raw":"","noTags":[],"extra":{}}`},
+		{"raw null", sample{Raw: jsonv2.Value(`null`)}, `{"name":"","flag":false,"raw":null,"noTags":[],"extra":{}}`},
+		{"raw empty object", sample{Raw: jsonv2.Value(`{}`)}, `{"name":"","flag":false,"raw":{},"noTags":[],"extra":{}}`},
+		{"raw empty array", sample{Raw: jsonv2.Value(`[]`)}, `{"name":"","flag":false,"raw":[],"noTags":[],"extra":{}}`},
 		{"bytes", sample{Data: []byte("hello")}, `{"name":"","flag":false,"data":"aGVsbG8=","noTags":[],"extra":{}}`},
 		{"zero pointer", sample{Ratio: &zero}, `{"name":"","flag":false,"ratio":0,"noTags":[],"extra":{}}`},
 		{"map", map[string]int{"a": 1}, `{"a":1}`},

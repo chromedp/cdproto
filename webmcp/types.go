@@ -56,8 +56,8 @@ type Tool struct {
 	ToolID        ToolID              `json:"toolId"`      // Tool identifier.
 	Name          string              `json:"name"`        // Tool name.
 	Description   string              `json:"description"` // Tool description.
-	InputSchema   jsonv2.Value        `json:"inputSchema,omitempty,omitzero"`
-	OutputSchema  jsonv2.Value        `json:"outputSchema,omitempty,omitzero"`
+	InputSchema   jsonv2.Value        `json:"inputSchema,omitzero"`
+	OutputSchema  jsonv2.Value        `json:"outputSchema,omitzero"`
 	Annotations   *Annotation         `json:"annotations,omitempty,omitzero"`   // Optional annotations for the tool.
 	FrameID       cdp.FrameID         `json:"frameId"`                          // Frame identifier associated with the tool registration.
 	BackendNodeID cdp.BackendNodeID   `json:"backendNodeId,omitempty,omitzero"` // Optional node ID for declarative tools.

@@ -721,8 +721,8 @@ var WaitForDebugger = cdp.Command[cdp.Empty, cdp.Empty]{Method: CommandWaitForDe
 // SetInterceptFileChooserDialogParams are the parameters of the command
 // Page.setInterceptFileChooserDialog.
 type SetInterceptFileChooserDialogParams struct {
-	Enabled bool  `json:"enabled"`
-	Cancel  *bool `json:"cancel,omitempty,omitzero"` // If true, cancels the dialog by emitting relevant events (if any) in addition to not showing it if the interception is enabled (default: false).
+	Enabled bool                              `json:"enabled"`
+	Mode    SetInterceptFileChooserDialogMode `json:"mode,omitempty,omitzero"` // Intercepts file chooser requests in the browser process instead of the renderer, allowing both <input type="file"> and File System Access pickers (showOpenFilePicker, showSaveFilePicker, showDirectoryPicker) to be intercepted. Page.fileChooserOpened omits backendNodeId when mode is specified. - handle: emits Page.fileChooserOpened with requestId and waits for Page.handleFileChooser to accept or cancel the dialog. - cancel: emits Page.fileChooserOpened without requestId and cancels the dialog immediately. When omitted, falls back to legacy renderer-side interception. When multiple sessions on the same target specify mode, Page.fileChooserOpened is broadcast to all of them; if any session uses mode: "cancel", Page.fileChooserOpened is emitted without requestId and the dialog is canceled immediately; otherwise the first Page.handleFileChooser response wins and the chooser is canceled once all participating sessions disable interception, call Page.disable, or disconnect. Mixing mode with legacy interception across different sessions on the same target is rejected with an error. If another intercepted chooser opens while one is pending, the earlier pending chooser is canceled (concurrent <input type="file"> requests are instead rejected before interception). mode: "handle" requires local file access permissions. Ignored when enabled is false.
 }
 
 // SetInterceptFileChooserDialog intercept file chooser requests and transfer
@@ -732,6 +732,23 @@ type SetInterceptFileChooserDialogParams struct {
 //
 // See: https://chromedevtools.github.io/devtools-protocol/tot/Page#method-setInterceptFileChooserDialog
 var SetInterceptFileChooserDialog = cdp.Command[SetInterceptFileChooserDialogParams, cdp.Empty]{Method: CommandSetInterceptFileChooserDialog}
+
+// HandleFileChooserParams are the parameters of the command
+// Page.handleFileChooser.
+type HandleFileChooserParams struct {
+	RequestID string                  `json:"requestId"`                // Identifier from Page.fileChooserOpened for the file chooser request to handle.
+	Action    HandleFileChooserAction `json:"action"`                   // Action to take: 'accept' to select paths (canceling the dialog if the paths cannot be selected for the requested dialog type) or 'cancel' to dismiss the dialog.
+	Paths     []string                `json:"paths,omitempty,omitzero"` // Non-empty array of absolute file or directory paths to select when action is 'accept'. The paths must not contain '.' or '..' components or null characters. On Windows, their components must not end with a dot or a space, a colon is only allowed in the drive letter, and the Win32 file and device namespace prefixes are not allowed. Required for accept and ignored for cancel.
+}
+
+// HandleFileChooser accepts or cancels a file chooser dialog that was
+// intercepted via Page.setInterceptFileChooserDialog with mode: "handle". When
+// action is accept for a directory picker, the follow-up directory confirmation
+// prompt is also accepted. Restricted-directory dialogs and permission requests
+// made later by the page are not affected.
+//
+// See: https://chromedevtools.github.io/devtools-protocol/tot/Page#method-handleFileChooser
+var HandleFileChooser = cdp.Command[HandleFileChooserParams, cdp.Empty]{Method: CommandHandleFileChooser}
 
 // SetPrerenderingAllowedParams are the parameters of the command
 // Page.setPrerenderingAllowed.
@@ -970,6 +987,7 @@ const (
 	CommandGenerateTestReport                  = "Page.generateTestReport"
 	CommandWaitForDebugger                     = "Page.waitForDebugger"
 	CommandSetInterceptFileChooserDialog       = "Page.setInterceptFileChooserDialog"
+	CommandHandleFileChooser                   = "Page.handleFileChooser"
 	CommandSetPrerenderingAllowed              = "Page.setPrerenderingAllowed"
 	CommandGetAnnotatedPageContent             = "Page.getAnnotatedPageContent"
 	CommandSetInputVisualization               = "Page.setInputVisualization"
