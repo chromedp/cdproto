@@ -224,8 +224,10 @@ type GetSpellCheckCustomDictionaryResult struct {
 
 // GetSpellCheckCustomDictionary returns the words that the frame's document
 // added to its spell check custom dictionary with
-// document.spellCheckCustomDictionary.addWords(), sorted. Page script cannot
-// read the dictionary back; this lets developers inspect it.
+// document.spellCheckCustomDictionary.addWords(), sorted, in the form the
+// browser stores them, which can differ from the strings the page supplied
+// (e.g. normalized). Page script cannot read the dictionary back; this lets
+// developers inspect it.
 //
 // See: https://chromedevtools.github.io/devtools-protocol/tot/Page#method-getSpellCheckCustomDictionary
 var GetSpellCheckCustomDictionary = cdp.Command[GetSpellCheckCustomDictionaryParams, GetSpellCheckCustomDictionaryResult]{Method: CommandGetSpellCheckCustomDictionary}

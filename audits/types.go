@@ -1080,6 +1080,10 @@ const (
 	WebInstallIssueReasonManifestMissingNameOrShortName WebInstallIssueReason = "ManifestMissingNameOrShortName"
 	WebInstallIssueReasonManifestMissingID              WebInstallIssueReason = "ManifestMissingId"
 	WebInstallIssueReasonNoManifest                     WebInstallIssueReason = "NoManifest"
+	WebInstallIssueReasonManifestNetworkError           WebInstallIssueReason = "ManifestNetworkError"
+	WebInstallIssueReasonManifestParsingError           WebInstallIssueReason = "ManifestParsingError"
+	WebInstallIssueReasonManifestInvalidContentType     WebInstallIssueReason = "ManifestInvalidContentType"
+	WebInstallIssueReasonManifestRedirectNotAllowed     WebInstallIssueReason = "ManifestRedirectNotAllowed"
 )
 
 // WebInstallIssueDetails this issue reports a failure involving a web app
