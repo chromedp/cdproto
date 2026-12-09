@@ -5,8 +5,8 @@ package cdproto
 // The versions of the protocol definitions that the generator read to write
 // this package.
 const (
-	chromiumVersion = "161.0.8209.2"
-	v8Version       = "16.1.95"
+	chromiumVersion = "161.0.8211.1"
+	v8Version       = "16.1.112"
 )
 
 // ChromiumVersion returns the Chromium version of the browser protocol
