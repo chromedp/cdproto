@@ -1156,6 +1156,65 @@ type WebMCPToolRejectionIssueDetails struct {
 	FrameID   cdp.FrameID               `json:"frameId"`   // The frame that declared the rejected tools.
 }
 
+// BuiltInAIAPI identifies which Built-in AI API reported a BuiltInAIIssue.
+//
+// See: https://chromedevtools.github.io/devtools-protocol/tot/Audits#type-BuiltInAIApi
+type BuiltInAIAPI string
+
+// String returns the BuiltInAIAPI as string value.
+func (t BuiltInAIAPI) String() string {
+	return string(t)
+}
+
+// BuiltInAIAPI values.
+const (
+	BuiltInAIAPITranslator       BuiltInAIAPI = "Translator"
+	BuiltInAIAPILanguageDetector BuiltInAIAPI = "LanguageDetector"
+	BuiltInAIAPILanguageModel    BuiltInAIAPI = "LanguageModel"
+	BuiltInAIAPISummarizer       BuiltInAIAPI = "Summarizer"
+	BuiltInAIAPIWriter           BuiltInAIAPI = "Writer"
+	BuiltInAIAPIRewriter         BuiltInAIAPI = "Rewriter"
+	BuiltInAIAPIProofreader      BuiltInAIAPI = "Proofreader"
+)
+
+// BuiltInAIIssueReason represents the reason a Built-in AI API operation
+// failed.
+//
+// See: https://chromedevtools.github.io/devtools-protocol/tot/Audits#type-BuiltInAIIssueReason
+type BuiltInAIIssueReason string
+
+// String returns the BuiltInAIIssueReason as string value.
+func (t BuiltInAIIssueReason) String() string {
+	return string(t)
+}
+
+// BuiltInAIIssueReason values.
+const (
+	BuiltInAIIssueReasonUnsupportedLanguage       BuiltInAIIssueReason = "UnsupportedLanguage"
+	BuiltInAIIssueReasonUnsupportedDevice         BuiltInAIIssueReason = "UnsupportedDevice"
+	BuiltInAIIssueReasonDisallowedByPolicy        BuiltInAIIssueReason = "DisallowedByPolicy"
+	BuiltInAIIssueReasonInvalidStoragePartition   BuiltInAIIssueReason = "InvalidStoragePartition"
+	BuiltInAIIssueReasonOffline                   BuiltInAIIssueReason = "Offline"
+	BuiltInAIIssueReasonDataSaverEnabled          BuiltInAIIssueReason = "DataSaverEnabled"
+	BuiltInAIIssueReasonMeteredConnectionBlocked  BuiltInAIIssueReason = "MeteredConnectionBlocked"
+	BuiltInAIIssueReasonDownloadFailed            BuiltInAIIssueReason = "DownloadFailed"
+	BuiltInAIIssueReasonInsufficientDiskSpace     BuiltInAIIssueReason = "InsufficientDiskSpace"
+	BuiltInAIIssueReasonLanguagePackLimitExceeded BuiltInAIIssueReason = "LanguagePackLimitExceeded"
+	BuiltInAIIssueReasonServiceLimitExceeded      BuiltInAIIssueReason = "ServiceLimitExceeded"
+	BuiltInAIIssueReasonInitializationFailed      BuiltInAIIssueReason = "InitializationFailed"
+)
+
+// BuiltInAIIssueDetails this issue reports a failure from a Built-in AI API.
+//
+// See: https://chromedevtools.github.io/devtools-protocol/tot/Audits#type-BuiltInAIIssueDetails
+type BuiltInAIIssueDetails struct {
+	API                BuiltInAIAPI         `json:"api"`                                   // The Built-in AI API that reported this issue.
+	Reason             BuiltInAIIssueReason `json:"reason"`                                // Specific failure category for the Built-in AI operation.
+	SourceLanguage     string               `json:"sourceLanguage,omitempty,omitzero"`     // The requested BCP 47 source language tag. Omitted for APIs without language pairs or when empty.
+	TargetLanguage     string               `json:"targetLanguage,omitempty,omitzero"`     // The requested BCP 47 target language tag. Omitted for APIs without language pairs or when empty.
+	SourceCodeLocation *SourceCodeLocation  `json:"sourceCodeLocation,omitempty,omitzero"` // The JavaScript source location where the Built-in AI call originated. Omitted when the call stack location is unavailable or incomplete (no valid 1-based line and column).
+}
+
 // InspectorIssueCode a unique identifier for the type of issue. Each type
 // may use one of the optional fields in InspectorIssueDetails to convey more
 // specific information about the kind of issue.
@@ -1203,6 +1262,7 @@ const (
 	InspectorIssueCodeWebInstallIssue                              InspectorIssueCode = "WebInstallIssue"
 	InspectorIssueCodeViewportFitCoverMissingSafeAreaInsetTopIssue InspectorIssueCode = "ViewportFitCoverMissingSafeAreaInsetTopIssue"
 	InspectorIssueCodeWebMCPToolRejectionIssue                     InspectorIssueCode = "WebMCPToolRejectionIssue"
+	InspectorIssueCodeBuiltInAIIssue                               InspectorIssueCode = "BuiltInAIIssue"
 )
 
 // InspectorIssueDetails this struct holds a list of optional fields with
@@ -1243,6 +1303,7 @@ type InspectorIssueDetails struct {
 	WebInstallIssueDetails                              *WebInstallIssueDetails                              `json:"webInstallIssueDetails,omitempty,omitzero"`
 	ViewportFitCoverMissingSafeAreaInsetTopIssueDetails *ViewportFitCoverMissingSafeAreaInsetTopIssueDetails `json:"viewportFitCoverMissingSafeAreaInsetTopIssueDetails,omitempty,omitzero"`
 	WebMCPToolRejectionIssueDetails                     *WebMCPToolRejectionIssueDetails                     `json:"webMCPToolRejectionIssueDetails,omitempty,omitzero"`
+	BuiltInAIIssueDetails                               *BuiltInAIIssueDetails                               `json:"builtInAIIssueDetails,omitempty,omitzero"`
 }
 
 // IssueID a unique id for a DevTools inspector issue. Allows other entities

@@ -1305,6 +1305,8 @@ const (
 	DeviceBoundSessionFetchResultAttestationSigningError                           DeviceBoundSessionFetchResult = "AttestationSigningError"
 	DeviceBoundSessionFetchResultFederatedRegistrationRedirected                   DeviceBoundSessionFetchResult = "FederatedRegistrationRedirected"
 	DeviceBoundSessionFetchResultCrossSiteRefreshSessionConfig                     DeviceBoundSessionFetchResult = "CrossSiteRefreshSessionConfig"
+	DeviceBoundSessionFetchResultPreProvisionedKeyInUse                            DeviceBoundSessionFetchResult = "PreProvisionedKeyInUse"
+	DeviceBoundSessionFetchResultPreProvisionedKeyDeletedDuringRegistration        DeviceBoundSessionFetchResult = "PreProvisionedKeyDeletedDuringRegistration"
 )
 
 // DeviceBoundSessionFailedRequest details about a failed device bound
