@@ -984,33 +984,6 @@ type PropertyRuleIssueDetails struct {
 	PropertyValue           string                  `json:"propertyValue,omitempty,omitzero"` // The value of the property rule property that failed to parse
 }
 
-// UserReidentificationIssueType [no description].
-//
-// See: https://chromedevtools.github.io/devtools-protocol/tot/Audits#type-UserReidentificationIssueType
-type UserReidentificationIssueType string
-
-// String returns the UserReidentificationIssueType as string value.
-func (t UserReidentificationIssueType) String() string {
-	return string(t)
-}
-
-// UserReidentificationIssueType values.
-const (
-	UserReidentificationIssueTypeBlockedFrameNavigation UserReidentificationIssueType = "BlockedFrameNavigation"
-	UserReidentificationIssueTypeBlockedSubresource     UserReidentificationIssueType = "BlockedSubresource"
-	UserReidentificationIssueTypeNoisedCanvasReadback   UserReidentificationIssueType = "NoisedCanvasReadback"
-)
-
-// UserReidentificationIssueDetails this issue warns about uses of APIs that
-// may be considered misuse to re-identify users.
-//
-// See: https://chromedevtools.github.io/devtools-protocol/tot/Audits#type-UserReidentificationIssueDetails
-type UserReidentificationIssueDetails struct {
-	Type               UserReidentificationIssueType `json:"type"`
-	Request            *AffectedRequest              `json:"request,omitempty,omitzero"`            // Applies to BlockedFrameNavigation and BlockedSubresource issue types.
-	SourceCodeLocation *SourceCodeLocation           `json:"sourceCodeLocation,omitempty,omitzero"` // Applies to NoisedCanvasReadback issue type.
-}
-
 // PermissionElementIssueType [no description].
 //
 // See: https://chromedevtools.github.io/devtools-protocol/tot/Audits#type-PermissionElementIssueType
@@ -1253,7 +1226,6 @@ const (
 	InspectorIssueCodeSRIMessageSignatureIssue                     InspectorIssueCode = "SRIMessageSignatureIssue"
 	InspectorIssueCodeUnencodedDigestIssue                         InspectorIssueCode = "UnencodedDigestIssue"
 	InspectorIssueCodeConnectionAllowlistIssue                     InspectorIssueCode = "ConnectionAllowlistIssue"
-	InspectorIssueCodeUserReidentificationIssue                    InspectorIssueCode = "UserReidentificationIssue"
 	InspectorIssueCodePermissionElementIssue                       InspectorIssueCode = "PermissionElementIssue"
 	InspectorIssueCodePerformanceIssue                             InspectorIssueCode = "PerformanceIssue"
 	InspectorIssueCodeSelectivePermissionsInterventionIssue        InspectorIssueCode = "SelectivePermissionsInterventionIssue"
@@ -1294,7 +1266,6 @@ type InspectorIssueDetails struct {
 	SriMessageSignatureIssueDetails                     *SRIMessageSignatureIssueDetails                     `json:"sriMessageSignatureIssueDetails,omitempty,omitzero"`
 	UnencodedDigestIssueDetails                         *UnencodedDigestIssueDetails                         `json:"unencodedDigestIssueDetails,omitempty,omitzero"`
 	ConnectionAllowlistIssueDetails                     *ConnectionAllowlistIssueDetails                     `json:"connectionAllowlistIssueDetails,omitempty,omitzero"`
-	UserReidentificationIssueDetails                    *UserReidentificationIssueDetails                    `json:"userReidentificationIssueDetails,omitempty,omitzero"`
 	PermissionElementIssueDetails                       *PermissionElementIssueDetails                       `json:"permissionElementIssueDetails,omitempty,omitzero"`
 	PerformanceIssueDetails                             *PerformanceIssueDetails                             `json:"performanceIssueDetails,omitempty,omitzero"`
 	SelectivePermissionsInterventionIssueDetails        *SelectivePermissionsInterventionIssueDetails        `json:"selectivePermissionsInterventionIssueDetails,omitempty,omitzero"`
