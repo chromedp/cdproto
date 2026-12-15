@@ -1307,6 +1307,7 @@ const (
 	DeviceBoundSessionFetchResultCrossSiteRefreshSessionConfig                     DeviceBoundSessionFetchResult = "CrossSiteRefreshSessionConfig"
 	DeviceBoundSessionFetchResultPreProvisionedKeyInUse                            DeviceBoundSessionFetchResult = "PreProvisionedKeyInUse"
 	DeviceBoundSessionFetchResultPreProvisionedKeyDeletedDuringRegistration        DeviceBoundSessionFetchResult = "PreProvisionedKeyDeletedDuringRegistration"
+	DeviceBoundSessionFetchResultCrossSiteRegistrationSessionConfig                DeviceBoundSessionFetchResult = "CrossSiteRegistrationSessionConfig"
 )
 
 // DeviceBoundSessionFailedRequest details about a failed device bound
