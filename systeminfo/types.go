@@ -103,3 +103,20 @@ type ProcessInfo struct {
 	ID      int64   `json:"id"`      // Specifies process id.
 	CPUTime float64 `json:"cpuTime"` // Specifies cumulative CPU usage in seconds across all threads of the process since the process start.
 }
+
+// ScrollbarType scrollbar type of Emulation.setDeviceMetricsOverride.
+//
+// See: https://chromedevtools.github.io/devtools-protocol/tot/SystemInfo#type-ScrollbarType
+type ScrollbarType string
+
+// String returns the ScrollbarType as string value.
+func (t ScrollbarType) String() string {
+	return string(t)
+}
+
+// ScrollbarType values.
+const (
+	ScrollbarTypeOverlay ScrollbarType = "overlay"
+	ScrollbarTypeClassic ScrollbarType = "classic"
+	ScrollbarTypeDefault ScrollbarType = "default"
+)

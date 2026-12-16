@@ -863,6 +863,7 @@ const (
 	EventStoragePrivateVerificationTokensUpdated                     = "Storage.privateVerificationTokensUpdated"
 	CommandSystemInfoGetInfo                                         = systeminfo.CommandGetInfo
 	CommandSystemInfoGetFeatureState                                 = systeminfo.CommandGetFeatureState
+	CommandSystemInfoGetSupportedScrollbarTypes                      = systeminfo.CommandGetSupportedScrollbarTypes
 	CommandSystemInfoGetProcessInfo                                  = systeminfo.CommandGetProcessInfo
 	CommandTargetActivateTarget                                      = target.CommandActivateTarget
 	CommandTargetLoadTarget                                          = target.CommandLoadTarget
@@ -2525,6 +2526,8 @@ func UnmarshalMessage(msg *Message, opts ...jsonv2.Options) (any, error) {
 		v = new(systeminfo.GetInfoResult)
 	case CommandSystemInfoGetFeatureState:
 		v = new(systeminfo.GetFeatureStateResult)
+	case CommandSystemInfoGetSupportedScrollbarTypes:
+		v = new(systeminfo.GetSupportedScrollbarTypesResult)
 	case CommandSystemInfoGetProcessInfo:
 		v = new(systeminfo.GetProcessInfoResult)
 	case CommandTargetActivateTarget:
