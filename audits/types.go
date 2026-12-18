@@ -591,6 +591,7 @@ const (
 	GenericIssueErrorTypeResponseWasBlockedByORB                                    GenericIssueErrorType = "ResponseWasBlockedByORB"
 	GenericIssueErrorTypeNavigationEntryMarkedSkippable                             GenericIssueErrorType = "NavigationEntryMarkedSkippable"
 	GenericIssueErrorTypeBackUINavigationWouldSkipAd                                GenericIssueErrorType = "BackUINavigationWouldSkipAd"
+	GenericIssueErrorTypeAdScriptMainFrameNavigation                                GenericIssueErrorType = "AdScriptMainFrameNavigation"
 	GenericIssueErrorTypeAutofillAndManualTextPolicyControlledFeaturesInfo          GenericIssueErrorType = "AutofillAndManualTextPolicyControlledFeaturesInfo"
 	GenericIssueErrorTypeAutofillPolicyControlledFeatureInfo                        GenericIssueErrorType = "AutofillPolicyControlledFeatureInfo"
 	GenericIssueErrorTypeManualTextPolicyControlledFeatureInfo                      GenericIssueErrorType = "ManualTextPolicyControlledFeatureInfo"
@@ -600,6 +601,7 @@ const (
 	GenericIssueErrorTypeFormModelContextRequiredParameterMissingName               GenericIssueErrorType = "FormModelContextRequiredParameterMissingName"
 	GenericIssueErrorTypeFormModelContextParameterMissingName                       GenericIssueErrorType = "FormModelContextParameterMissingName"
 	GenericIssueErrorTypeGeolocationPromptWithoutUserGesture                        GenericIssueErrorType = "GeolocationPromptWithoutUserGesture"
+	GenericIssueErrorTypeInterestForOnPopoverInvoker                                GenericIssueErrorType = "InterestForOnPopoverInvoker"
 )
 
 // GenericIssueDetails depending on the concrete errorType, different
@@ -612,6 +614,7 @@ type GenericIssueDetails struct {
 	ViolatingNodeID        cdp.BackendNodeID     `json:"violatingNodeId,omitempty,omitzero"`
 	ViolatingNodeAttribute string                `json:"violatingNodeAttribute,omitempty,omitzero"`
 	Request                *AffectedRequest      `json:"request,omitempty,omitzero"`
+	SourceCodeLocation     *SourceCodeLocation   `json:"sourceCodeLocation,omitempty,omitzero"`
 }
 
 // DeprecationIssueDetails this issue tracks information needed to print a
