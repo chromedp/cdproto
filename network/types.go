@@ -633,7 +633,7 @@ type Cookie struct {
 	Value              string              `json:"value"`                           // Cookie value.
 	Domain             string              `json:"domain"`                          // Cookie domain.
 	Path               string              `json:"path"`                            // Cookie path.
-	Expires            float64             `json:"expires"`                         // Cookie expiration date as the number of seconds since the UNIX epoch. The value is set to -1 if the expiry date is not set. The value can be null for values that cannot be represented in JSON (±Inf).
+	Expires            float64             `json:"expires"`                         // Cookie expiration date as the number of seconds since the UNIX epoch. The value is set to -1 if the expiry date is not set. The value is set to 0 for cookies with the earliest representable expiration time (e.g. Max-Age <= 0).
 	Size               int64               `json:"size"`                            // Cookie size.
 	HTTPOnly           bool                `json:"httpOnly"`                        // True if cookie is http-only.
 	Secure             bool                `json:"secure"`                          // True if cookie is secure.

@@ -208,8 +208,8 @@ var SetWindowBounds = cdp.Command[SetWindowBoundsParams, cdp.Empty]{Method: Comm
 // Browser.setContentsSize.
 type SetContentsSizeParams struct {
 	WindowID WindowID `json:"windowId"`                  // Browser window id.
-	Width    int64    `json:"width,omitempty,omitzero"`  // The window contents width in DIP. Assumes current width if omitted. Must be specified if 'height' is omitted.
-	Height   int64    `json:"height,omitempty,omitzero"` // The window contents height in DIP. Assumes current height if omitted. Must be specified if 'width' is omitted.
+	Width    int64    `json:"width,omitempty,omitzero"`  // The window contents width in DIP. Assumes current width if omitted. Must be specified if 'height' is omitted. Must be between 1 and 131072, and width * height must not exceed 268435456.
+	Height   int64    `json:"height,omitempty,omitzero"` // The window contents height in DIP. Assumes current height if omitted. Must be specified if 'width' is omitted. Must be between 1 and 131072, and width * height must not exceed 268435456.
 }
 
 // SetContentsSize set size of the browser contents resizing browser window

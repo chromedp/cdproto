@@ -1178,6 +1178,8 @@ const (
 	BuiltInAIIssueReasonLanguagePackLimitExceeded BuiltInAIIssueReason = "LanguagePackLimitExceeded"
 	BuiltInAIIssueReasonServiceLimitExceeded      BuiltInAIIssueReason = "ServiceLimitExceeded"
 	BuiltInAIIssueReasonInitializationFailed      BuiltInAIIssueReason = "InitializationFailed"
+	BuiltInAIIssueReasonDisabledByUserSetting     BuiltInAIIssueReason = "DisabledByUserSetting"
+	BuiltInAIIssueReasonModelNotAvailable         BuiltInAIIssueReason = "ModelNotAvailable"
 )
 
 // BuiltInAIIssueDetails this issue reports a failure from a Built-in AI API.
