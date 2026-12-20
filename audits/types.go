@@ -1071,6 +1071,31 @@ type WebInstallIssueDetails struct {
 	Reason      WebInstallIssueReason `json:"reason"`
 }
 
+// HapticsIssueReason why a Web Haptics request was rejected.
+//
+// See: https://chromedevtools.github.io/devtools-protocol/tot/Audits#type-HapticsIssueReason
+type HapticsIssueReason string
+
+// String returns the HapticsIssueReason as string value.
+func (t HapticsIssueReason) String() string {
+	return string(t)
+}
+
+// HapticsIssueReason values.
+const (
+	HapticsIssueReasonPermissionsPolicyBlocked HapticsIssueReason = "PermissionsPolicyBlocked"
+	HapticsIssueReasonUserActivationRequired   HapticsIssueReason = "UserActivationRequired"
+)
+
+// HapticsIssueDetails reports why a web Haptics request was rejected.
+//
+// See: https://chromedevtools.github.io/devtools-protocol/tot/Audits#type-HapticsIssueDetails
+type HapticsIssueDetails struct {
+	Reason             HapticsIssueReason  `json:"reason"`
+	Frame              *AffectedFrame      `json:"frame"`
+	SourceCodeLocation *SourceCodeLocation `json:"sourceCodeLocation,omitempty,omitzero"` // Supplied for renderer-side rejections.
+}
+
 // SelectivePermissionsInterventionIssueDetails the issue warns about blocked
 // calls to privacy sensitive APIs via the Selective Permissions Intervention.
 //
@@ -1240,6 +1265,7 @@ const (
 	InspectorIssueCodeViewportFitCoverMissingSafeAreaInsetTopIssue InspectorIssueCode = "ViewportFitCoverMissingSafeAreaInsetTopIssue"
 	InspectorIssueCodeWebMCPToolRejectionIssue                     InspectorIssueCode = "WebMCPToolRejectionIssue"
 	InspectorIssueCodeBuiltInAIIssue                               InspectorIssueCode = "BuiltInAIIssue"
+	InspectorIssueCodeHapticsIssue                                 InspectorIssueCode = "HapticsIssue"
 )
 
 // InspectorIssueDetails this struct holds a list of optional fields with
@@ -1280,6 +1306,7 @@ type InspectorIssueDetails struct {
 	ViewportFitCoverMissingSafeAreaInsetTopIssueDetails *ViewportFitCoverMissingSafeAreaInsetTopIssueDetails `json:"viewportFitCoverMissingSafeAreaInsetTopIssueDetails,omitempty,omitzero"`
 	WebMCPToolRejectionIssueDetails                     *WebMCPToolRejectionIssueDetails                     `json:"webMCPToolRejectionIssueDetails,omitempty,omitzero"`
 	BuiltInAIIssueDetails                               *BuiltInAIIssueDetails                               `json:"builtInAIIssueDetails,omitempty,omitzero"`
+	HapticsIssueDetails                                 *HapticsIssueDetails                                 `json:"hapticsIssueDetails,omitempty,omitzero"`
 }
 
 // IssueID a unique id for a DevTools inspector issue. Allows other entities
