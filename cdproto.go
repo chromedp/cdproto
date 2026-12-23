@@ -242,6 +242,7 @@ const (
 	CommandDOMGetAttributes                                          = dom.CommandGetAttributes
 	CommandDOMGetBoxModel                                            = dom.CommandGetBoxModel
 	CommandDOMGetContentQuads                                        = dom.CommandGetContentQuads
+	CommandDOMGetVisibleContentQuads                                 = dom.CommandGetVisibleContentQuads
 	CommandDOMGetDocument                                            = dom.CommandGetDocument
 	CommandDOMGetNodesForSubtreeByStyle                              = dom.CommandGetNodesForSubtreeByStyle
 	CommandDOMGetNodeForLocation                                     = dom.CommandGetNodeForLocation
@@ -1284,6 +1285,8 @@ func UnmarshalMessage(msg *Message, opts ...jsonv2.Options) (any, error) {
 		v = new(dom.GetBoxModelResult)
 	case CommandDOMGetContentQuads:
 		v = new(dom.GetContentQuadsResult)
+	case CommandDOMGetVisibleContentQuads:
+		v = new(dom.GetVisibleContentQuadsResult)
 	case CommandDOMGetDocument:
 		v = new(dom.GetDocumentResult)
 	case CommandDOMGetNodesForSubtreeByStyle:

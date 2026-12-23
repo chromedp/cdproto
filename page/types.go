@@ -95,6 +95,7 @@ const (
 	PermissionsPolicyFeatureMediaPlaybackWhileNotVisible             PermissionsPolicyFeature = "media-playback-while-not-visible"
 	PermissionsPolicyFeatureMicrophone                               PermissionsPolicyFeature = "microphone"
 	PermissionsPolicyFeatureMidi                                     PermissionsPolicyFeature = "midi"
+	PermissionsPolicyFeatureMonetization                             PermissionsPolicyFeature = "monetization"
 	PermissionsPolicyFeatureOnDeviceSpeechRecognition                PermissionsPolicyFeature = "on-device-speech-recognition"
 	PermissionsPolicyFeatureOtpCredentials                           PermissionsPolicyFeature = "otp-credentials"
 	PermissionsPolicyFeaturePayment                                  PermissionsPolicyFeature = "payment"
