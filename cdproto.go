@@ -20,6 +20,7 @@ import (
 	"github.com/chromedp/cdproto/backgroundservice"
 	"github.com/chromedp/cdproto/bluetoothemulation"
 	"github.com/chromedp/cdproto/browser"
+	"github.com/chromedp/cdproto/builtinai"
 	"github.com/chromedp/cdproto/cachestorage"
 	"github.com/chromedp/cdproto/cast"
 	"github.com/chromedp/cdproto/cdp"
@@ -172,6 +173,8 @@ const (
 	CommandBrowserSetGlobalPrivacyControl                            = browser.CommandSetGlobalPrivacyControl
 	EventBrowserDownloadWillBegin                                    = "Browser.downloadWillBegin"
 	EventBrowserDownloadProgress                                     = "Browser.downloadProgress"
+	CommandBuiltInAIEnable                                           = builtinai.CommandEnable
+	CommandBuiltInAIDisable                                          = builtinai.CommandDisable
 	CommandCSSAddRule                                                = css.CommandAddRule
 	CommandCSSCollectClassNames                                      = css.CommandCollectClassNames
 	CommandCSSCreateStyleSheet                                       = css.CommandCreateStyleSheet
@@ -1145,6 +1148,10 @@ func UnmarshalMessage(msg *Message, opts ...jsonv2.Options) (any, error) {
 		v = new(browser.EventDownloadWillBegin)
 	case EventBrowserDownloadProgress:
 		v = new(browser.EventDownloadProgress)
+	case CommandBuiltInAIEnable:
+		return emptyVal, nil
+	case CommandBuiltInAIDisable:
+		return emptyVal, nil
 	case CommandCSSAddRule:
 		v = new(css.AddRuleResult)
 	case CommandCSSCollectClassNames:

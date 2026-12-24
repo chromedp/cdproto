@@ -115,7 +115,7 @@ const (
 	PermissionsPolicyFeatureSubApps                                  PermissionsPolicyFeature = "sub-apps"
 	PermissionsPolicyFeatureSummarizer                               PermissionsPolicyFeature = "summarizer"
 	PermissionsPolicyFeatureSyncXhr                                  PermissionsPolicyFeature = "sync-xhr"
-	PermissionsPolicyFeatureTools                                    PermissionsPolicyFeature = "tools"
+	PermissionsPolicyFeatureToolComposition                          PermissionsPolicyFeature = "tool-composition"
 	PermissionsPolicyFeatureTranslator                               PermissionsPolicyFeature = "translator"
 	PermissionsPolicyFeatureUnboundedElement                         PermissionsPolicyFeature = "unbounded-element"
 	PermissionsPolicyFeatureUnload                                   PermissionsPolicyFeature = "unload"
