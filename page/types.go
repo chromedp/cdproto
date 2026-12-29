@@ -971,6 +971,23 @@ const (
 	StartScreenRecordingCaptureAreaBrowserWindow StartScreenRecordingCaptureArea = "browserWindow"
 )
 
+// StartScreenRecordingFormat the container and the codecs of the recording.
+// Defaults to mp4.
+//
+// See: https://chromedevtools.github.io/devtools-protocol/tot/Page#method-startScreenRecording
+type StartScreenRecordingFormat string
+
+// String returns the StartScreenRecordingFormat as string value.
+func (t StartScreenRecordingFormat) String() string {
+	return string(t)
+}
+
+// StartScreenRecordingFormat values.
+const (
+	StartScreenRecordingFormatMp4  StartScreenRecordingFormat = "mp4"
+	StartScreenRecordingFormatWebm StartScreenRecordingFormat = "webm"
+)
+
 // SetWebLifecycleStateState target lifecycle state.
 //
 // See: https://chromedevtools.github.io/devtools-protocol/tot/Page#method-setWebLifecycleState

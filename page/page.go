@@ -584,6 +584,7 @@ type StartScreenRecordingParams struct {
 	MaxHeight   int64                           `json:"maxHeight,omitempty,omitzero"`   // Maximum frame height in pixels.
 	FrameRate   int64                           `json:"frameRate,omitempty,omitzero"`   // Maximum frame rate in frames per second.
 	CaptureArea StartScreenRecordingCaptureArea `json:"captureArea,omitempty,omitzero"` // The area to record. Defaults to target.
+	Format      StartScreenRecordingFormat      `json:"format,omitempty,omitzero"`      // The container and the codecs of the recording. Defaults to mp4.
 }
 
 // StartScreenRecordingResult is the result of the command
