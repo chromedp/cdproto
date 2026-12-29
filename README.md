@@ -7,7 +7,7 @@
   <a href="#install" title="Install">Install</a> |
   <a href="#using-the-api" title="Using the API">Using the API</a> |
   <a href="#versions" title="Versions">Versions</a> |
-  <a href="https://github.com/chromedp/cdproto/tags" title="Tags">Tags</a> |
+  <a href="https://github.com/chromedp/cdproto/releases" title="Releases">Releases</a> |
   <a href="#contributing" title="Contributing">Contributing</a>
 </div>
 
@@ -61,8 +61,15 @@ See the [Go Reference][goref-cdproto] for the API, and
 A tag has the form `v0.<major>.<patch>`, where the minor version is the
 Chromium major version of the protocol. Any release can contain incompatible
 changes, because the protocol removes and renames things. `CHANGELOG.md` and the
-annotation of each tag list the changes. The releases up to `v0.157.2` have the
-old API, which had a `Do` method on each command. The release `v0.157.3` is the
+annotation of each tag list the changes.
+
+A workflow of [`pdlgen`][pdlgen] looks for a new protocol every day. When the
+generated API changes, it makes a tag and publishes it as the
+[latest release][latest-release] on GitHub, with the list of the changes. The
+tags before `v0.162.8` have no GitHub release.
+
+The versions up to `v0.157.2` have the
+old API, which had a `Do` method on each command. The version `v0.157.3` is the
 first one with the typed API.
 
 A new Chromium or V8 version alone makes no release. If the generated API is
@@ -84,7 +91,8 @@ Requests submitted to this project will be closed without being reviewed.
 [goref-cdproto-status]: https://pkg.go.dev/badge/github.com/chromedp/cdproto.svg
 [pdlgen]: https://github.com/chromedp/pdlgen
 [pdlgen-api]: https://github.com/chromedp/pdlgen/blob/main/docs/API.md
-[release-status]: https://img.shields.io/github/v/tag/chromedp/cdproto?sort=semver&label=release (Latest Tag)
-[releases]: https://github.com/chromedp/cdproto/tags (Tags)
+[latest-release]: https://github.com/chromedp/cdproto/releases/latest
+[release-status]: https://img.shields.io/github/v/release/chromedp/cdproto?label=release (Latest Release)
+[releases]: https://github.com/chromedp/cdproto/releases (Releases)
 [discord]: https://discord.gg/WDWAgXwJqN "Discord Discussion"
 [discord-status]: https://img.shields.io/discord/829150509658013727.svg?label=Discord&logo=Discord&colorB=7289da&style=flat-square "Discord Discussion"
